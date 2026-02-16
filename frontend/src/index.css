@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 18px;
+    /* Scales up the entire UI */
+  }
+
+  body {
+    @apply bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen text-gray-800 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-xl shadow-purple-500/5 rounded-2xl;
+  }
+
+  .glass-input {
+    @apply bg-white/50 border border-purple-100 focus:border-purple-400 focus:ring-4 focus:ring-purple-500/10 transition-all duration-300;
+  }
+
+  .glass-button {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transform hover:-translate-y-0.5 transition-all duration-300 rounded-xl;
+  }
+}
