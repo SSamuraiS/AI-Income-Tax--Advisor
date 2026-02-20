@@ -12,7 +12,7 @@ export function ModelSelector({ onChange }) {
 
   useEffect(() => {
     // Fetch configuration from the backend
-    fetch("http://127.0.0.1:8000/api/config")
+    fetch("/api/config")
       .then((res) => res.json())
       .then((data) => {
         setProviders(data);

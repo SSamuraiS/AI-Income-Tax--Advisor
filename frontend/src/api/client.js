@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "/api";
 
 export async function calculateTax(formData) {
   const response = await fetch(`${API_BASE_URL}/calculate-tax`, {
@@ -31,7 +31,7 @@ export async function chatWithAI(payload) {
 }
 
 export async function getAIAdvice(payload) {
-  const response = await fetch("http://127.0.0.1:8000/api/chat", {
+  const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
