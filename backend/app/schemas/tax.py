@@ -19,5 +19,9 @@ class TaxForm(BaseModel):
     metro_city: bool = False # Deprecated in favor of city_type logic, but kept for compatibility
     city_type: str = "Non-Metro" # "Metro" or "Non-Metro"
     state: str = "Delhi" # Default state
+    # Additional HRA fields
+    hra_received: float = 0
+    rent_paid: float = 0
     preferred_regime: str = "Auto" # "Auto", "Old", "New"
+
 

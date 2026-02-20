@@ -109,6 +109,14 @@ def calculate_tax_new_regime(data):
     
     # New regime allows very few deductions (like employer NPS 80CCD(2) - not in our form yet).
     # Assuming standard deduction is the main one.
+    # Standard Deduction applies only to Salary income
+    # Ensure we don't deduct more than the salary itself (though practically std dev is flat 50k for salaried)
+    # If salary is 0, std deduction should be 0.
+    if salary > 0:
+        std_deduction = 50000
+    else:
+        std_deduction = 0
+
     total_deductions = std_deduction
     taxable_income = max(0, gross_income - total_deductions)
     
@@ -132,6 +140,11 @@ def calculate_tax_new_regime(data):
     elif taxable_income <= 1500000:
         base_tax = 90000 + (taxable_income - 1200000) * 0.20
     else:
+        # 0-3L: 0
+        # 3-6L: 5% of 3L = 15k
+        # 6-9L: 10% of 3L = 30k (cum 45k)
+        # 9-12L: 15% of 3L = 45k (cum 90k)
+        # 12-15L: 20% of 3L = 60k (cum 150k)
         base_tax = 150000 + (taxable_income - 1500000) * 0.30
         
     # Rebate u/s 87A (limit 7L taxable income -> 25k tax)
